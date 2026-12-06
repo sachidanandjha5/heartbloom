@@ -4,7 +4,7 @@ import warnings
 from dataclasses import dataclass
 
 import joblib
-import pandas as pd
+import numpy as np
 
 from backend.config import BACKEND_DIR, PROJECT_ROOT
 from backend.schemas import HeartPredictionInput
@@ -78,7 +78,7 @@ def load_ml_bundle() -> MLBundle:
     )
 
 
-def preprocess_features(payload: HeartPredictionInput, feature_columns: list[str]) -> tuple[pd.DataFrame, dict[str, int]]:
+def preprocess_features(payload: HeartPredictionInput, feature_columns: list[str]) -> tuple[np.ndarray, dict[str, int]]:
     """Apply Stage-1 encoding and preserve the exact column order from columns.pkl."""
     eff_chol = STAGE1_MEANS["Cholesterol"] if payload.cholesterol == 0 else payload.cholesterol
     eff_bp = STAGE1_MEANS["RestingBP"] if payload.resting_bp == 0 else payload.resting_bp
@@ -105,7 +105,8 @@ def preprocess_features(payload: HeartPredictionInput, feature_columns: list[str
         "ST_Slope_Up": slope_up,
     }
     ordered = {col: raw_encoded[col] for col in feature_columns}
-    return pd.DataFrame([ordered])[feature_columns], ordered
+    row = np.array([[ordered[col] for col in feature_columns]], dtype=float)
+    return row, ordered
 
 
 def predict_with_bundle(bundle: MLBundle, payload: HeartPredictionInput) -> dict:

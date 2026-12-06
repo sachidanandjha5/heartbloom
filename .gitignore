@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+backend/.env
+.env
+backend/.secret_key
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+.vercel/
+.DS_Store

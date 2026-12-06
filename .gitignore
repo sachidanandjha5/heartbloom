@@ -17,3 +17,5 @@ frontend/dist/
 npm-debug.log*
 .vercel/
 .DS_Store
+
+.vercel
